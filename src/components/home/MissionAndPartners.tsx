@@ -10,17 +10,17 @@ export function MissionAndPartners({ settings }: { settings: SiteSetting | null 
     settings?.homepage?.missionBody ||
     'Let Us Bloom Together CIC is a thriving peer network and community interest company that provides support, investment, learning opportunities, and specialist research and consultancy, to enable BAME people to flourish, thrive and reach their potential.'
 
-  const partnerSlides: PartnerSlide[] = partners
-    .map((partner) => {
-      const logo = getMediaUrl(partner.logo)
-      if (!logo) return null
-      return {
+  const partnerSlides: PartnerSlide[] = partners.flatMap((partner) => {
+    const logo = getMediaUrl(partner.logo)
+    if (!logo) return []
+    return [
+      {
         logo,
         name: partner.name,
-        url: partner.url,
-      }
-    })
-    .filter((p): p is PartnerSlide => p !== null)
+        url: partner.url ?? null,
+      },
+    ]
+  })
 
   return (
     <>
