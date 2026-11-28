@@ -8,7 +8,7 @@ export const ContactSubmissions: CollectionConfig = {
     group: 'Inbox',
   },
   access: {
-    create: () => true,
+    create: () => false,
     read: ({ req }) => Boolean(req.user),
     update: ({ req }) => Boolean(req.user),
     delete: ({ req }) => Boolean(req.user),

@@ -20,6 +20,7 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
+  debug: false,
   admin: {
     user: Users.slug,
     theme: 'light',

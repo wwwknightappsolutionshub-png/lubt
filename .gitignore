@@ -4,9 +4,11 @@ dist
 build
 .env
 .env.local
-media
+# Payload CMS uploads (generated at runtime — not WordPress extract)
+/media/
 payload-types.ts
 src/app/(payload)/admin/importMap.js
 .DS_Store
 *.log
 .turbo
+tsconfig.tsbuildinfo
